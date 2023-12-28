@@ -20,3 +20,31 @@ type User struct {
 ```
 
 [commit](https://github.com/hiro-lapis/go-clean-architecture/pull/1/commits/cd31c4ab45f71b6bd6b213f1ed494b7a46b13dae)
+
+### gorm
+
+### struct 定義との連携
+
+structを定義する際、`gorm:`を使ってDDL上の制約も設定することができる。
+
+- gorm:"primaryKey"
+- gorm:"unique"
+
+```
+type User struct {
+	ID        uint      `json:"id" gorm:"primaryKey"` // プライマリキー(リレーションの取得などで)として扱う
+	Email     string    `json:"email" gorm:"unique"`   // ユニーク制約
+}
+
+
+type Tast struct {
+	ID          uint      `json:"id" gorm:"primaryKey"`
+	Title       string    `json:"title"`
+	Description string    `json:"description"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
+	User        User      `json:"user" gorm:"foreignKey:UserID"` // リレーションの取得に別フィールド(UserID)を使う
+	UserID      uint      `json:"user_id" gorm:"not null"` // データ作成時にnot null
+}
+
+```
