@@ -26,9 +26,7 @@ type User struct {
 ### struct 定義との連携
 
 structを定義する際、`gorm:`を使ってDDL上の制約も設定することができる。
-
-- gorm:"primaryKey"
-- gorm:"unique"
+``や""を使った書き方に少しクセがあるので、エディタの補完がない時は書き方に注意すること
 
 ```
 type User struct {
@@ -43,7 +41,7 @@ type Tast struct {
 	Description string    `json:"description"`
 	CreatedAt   time.Time `json:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at"`
-	User        User      `json:"user" gorm:"foreignKey:UserID"` // リレーションの取得に別フィールド(UserID)を使う
+        User        User      `json:"user" gorm:"foreignKey:UserID; contstraint:OnDelete:CASCADE"` // リレーションの取得に別フィールド(UserID)を使う。外部Model削除でTaskも削除
 	UserID      uint      `json:"user_id" gorm:"not null"` // データ作成時にnot null
 }
 
