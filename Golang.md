@@ -5,11 +5,9 @@
 marshal => JSONをstructに変換する処理
 unmarshal => structをJSONに変換する処理
 
-## struct の定義について
+### struct の定義について
 
 struct に `json:` を定義することで、structをJSONにunmarshalするときに、json:に定義したkeyに変換してくれる
-
-
 
 ```
 type User struct {
