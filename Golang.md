@@ -35,7 +35,24 @@ type User struct {
 
 [commit](https://github.com/hiro-lapis/go-clean-architecture/pull/1/commits/cd31c4ab45f71b6bd6b213f1ed494b7a46b13dae)
 
-### gorm
+## gorm
+
+### migration
+
+gormはstructの定義を元にマイグレーションを作成することができる。
+
+1. 後述`struct 定義との連携`の要領でstructに型定義、カラム名を定義
+2. gormのDBインスタンスの[`AutoMigrate`](https://pkg.go.dev/gorm.io/gorm@v1.25.5#DB.AutoMigrate)関数にマイグレーションさせたいmodelを渡す
+
+```
+func main() {
+	dbConn := db.NewDB()
+	defer fmt.Println("Successfully connection")
+	defer db.CloseDB(dbConn)
+	// pass models that you want to migrate
+	dbConn.AutoMigrate(&model.User{}, &model.Task{})
+}
+```
 
 ### struct 定義との連携
 
