@@ -35,6 +35,39 @@ type User struct {
 
 [commit](https://github.com/hiro-lapis/go-clean-architecture/pull/1/commits/cd31c4ab45f71b6bd6b213f1ed494b7a46b13dae)
 
+### struct method
+structのメソッドとして定義したい関数は、関数名の前にstructのレシーバを書く
+ref:[A tour of Go](https://go.dev/tour/methods/2)
+
+```.go
+package main
+
+import (
+	"fmt"
+	"math"
+)
+
+type Vertex struct {
+	X, Y float64
+}
+
+// 1. define as a regular func
+func Abs(v Vertex) float64 {
+	return math.Sqrt(v.X*v.X + v.Y*v.Y)
+}
+
+// 2. define struct as receiver func
+func (v Vertex) Abs() float64 {
+	return math.Sqrt(v.X*v.X + v.Y*v.Y)
+}
+
+func main() {
+	v := Vertex{3, 4}
+	fmt.Println(Abs(v))
+	fmt.Println(v.Abs())
+}
+
+```
 ## gorm
 
 ### migration
