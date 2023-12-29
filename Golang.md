@@ -1,3 +1,17 @@
+## cli
+
+### go mod init
+プロジェクトを新規作成する時は、プロジェクトのroot path内で `go mod init`  
+npm init, git initと同等のプロジェクト作成時の初期処理コマンド
+
+### go mod tidy 
+
+`.go`ファイル中で外部パッケージを使用するコードを書いた後は、`go mod tidy`
+コード中のimport文を元に依存関係の解決を行なってくれる。
+＊コマンドを打つ場所はプロジェクトrootで。外部パッケージを使用するコードのあるディレクトリまで行く必要はない
+＊dockerを使っている時はdockerコンテナ内で実行すること
+
+
 ## struct
 
 ### marshal unmarshal
@@ -45,4 +59,52 @@ type Tast struct {
 	UserID      uint      `json:"user_id" gorm:"not null"` // データ作成時にnot null
 }
 
+```
+
+### 環境変数 
+
+`os.Getenv`を普通に使うと、実行環境自体の環境変数を参照して表示する。.envがプロジェクト内にあってもそれを参照することはない。
+コンテナを使ってない場合、端末自体の環境変数を参照する。
+
+```
+```
+
+ただし、godotenvを使うと`.env`を参照して環境変数を読み込める。
+
+```.go
+// BAD
+func NewDB() *gorm.DB {
+        // いきなりos.Getenvすると端末自体のグローバルな環境変数を読み込む
+        // 端末にGO_ENV=devを設定しないと後続の処理が落ちる
+	if os.Getenv("GO_ENV") == "dev" {
+		err := godotenv.Load()
+		if err != nil {
+			log.Fatalln(err)
+		}
+	}
+	url := fmt.Sprintf("postgres://%s:%s@%s:%s/%s",
+		os.Getenv("POSTGRES_USER"),
+		os.Getenv("POSTGRES_PW"),
+		os.Getenv("POSTGRES_HOST"),
+		os.Getenv("POSTGRES_PORT"),
+		os.Getenv("POSTGRES_DB"),
+	)
+	return db
+}
+// GOOD
+func NewDB() *gorm.DB {
+	err := godotenv.Load() // 最初に.envを使った読み込みをする
+	if err != nil {
+		log.Fatalln(err)
+	}
+        // .envが参照できているので成功する!
+	url := fmt.Sprintf("postgres://%s:%s@%s:%s/%s",
+		os.Getenv("POSTGRES_USER"),
+		os.Getenv("POSTGRES_PW"),
+		os.Getenv("POSTGRES_HOST"),
+		os.Getenv("POSTGRES_PORT"),
+		os.Getenv("POSTGRES_DB"),
+	)
+	return db
+}
 ```
