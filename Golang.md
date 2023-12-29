@@ -35,18 +35,11 @@ type User struct {
 
 [commit](https://github.com/hiro-lapis/go-clean-architecture/pull/1/commits/cd31c4ab45f71b6bd6b213f1ed494b7a46b13dae)
 
-### struct method
-structのメソッドとして定義したい関数は、関数名の前にstructのレシーバを書く
-ref:[A tour of Go](https://go.dev/tour/methods/2)
+
+- structのメソッドとして定義したい関数は、関数名の前にstructのレシーバを書く ref:[A tour of Go](https://go.dev/tour/methods/2)
+- structのメソッドは、structを定義しているのと同じpackageの中でのみ定義可能 ref:[Methods continued](https://go.dev/tour/methods/3)
 
 ```.go
-package main
-
-import (
-	"fmt"
-	"math"
-)
-
 type Vertex struct {
 	X, Y float64
 }
@@ -66,8 +59,26 @@ func main() {
 	fmt.Println(Abs(v))
 	fmt.Println(v.Abs())
 }
+```
+
+- レシーバ引数にはvalue type, pointer typeがある。レシーバにとったinstance自体の値を変更したい時はpointer receiverを使う。それに限らず、pointerを渡す方がgolangの作法として一般的である[Pointer receivers](https://go.dev/tour/methods/4)
+
+```.go
+type Vertex struct {
+	X, Y float64
+}
+
+func (v Vertex) Abs() float64 {
+	return math.Sqrt(v.X*v.X + v.Y*v.Y)
+}
+
+func (v *Vertex) Scale(f float64) {
+	v.X = v.X * f
+	v.Y = v.Y * f
+}
 
 ```
+
 ## gorm
 
 ### migration
