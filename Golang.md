@@ -122,6 +122,25 @@ type Tast struct {
 
 ```
 
+### ORMメソッドの実装
+
+ref: [implement get user by email](https://github.com/hiro-lapis/go-clean-architecture/pull/3/commits/7b8aaa20d8e0611d72ebcf1bb27ea91330a7ef1e)
+
+戻り値を格納する変数を関数に渡して値を入れる作法はORMメソッドでも同様。
+
+```.go
+func (ur *userRepository) GetUserByEmail(user *model.User, email string) error {
+	if err := ur.db.Where("email=?", email).First(user).Error; err != nil {
+		return err
+	}
+	return nil
+}
+```
+
+上記メソッドは`user`というポインタ引数をとる。処理に必要なのではなく、DBから取得した値を格納する。
+`user`ポインタの引数にDBから取得した値を入れ、returnする必要はないため、returnする値はerrorのみ。
+
+
 ### 環境変数 
 
 `os.Getenv`を普通に使うと、実行環境自体の環境変数を参照して表示する。.envがプロジェクト内にあってもそれを参照することはない。
