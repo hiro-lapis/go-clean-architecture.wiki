@@ -140,6 +140,46 @@ func (ur *userRepository) GetUserByEmail(user *model.User, email string) error {
 上記メソッドは`user`というポインタ引数をとる。処理に必要なのではなく、DBから取得した値を格納する。
 `user`ポインタの引数にDBから取得した値を入れ、returnする必要はないため、returnする値はerrorのみ。
 
+### INSERT
+
+```.go
+func (ur *userRepository) CreateUser(user *model.User) error {
+	if err := ur.db.Create(user).Error; err != nil {
+		return err
+	}
+	return nil
+}
+```
+
+`db.Create()`にmodelの**ポインタ**を引数で渡してやると、テーブル指定などを特に意識することなくINSERTすることができる。
+INSERTで作成されたデータの値は、自動的に引数に上書きされる。
+
+### ポインタ
+
+#### ポインタ引数
+
+```.go
+func (v *Vertex) Scale(f float64) {
+	v.X = v.X * f
+	v.Y = v.Y * f
+}
+```
+
+上記の`*Vertext`にすることで値そのものでなく、その値を格納するポインタを引数にとることができる。
+`*`を使ったポインタのやりとりは関数定義以外のコードでは使わない。
+
+[Pointer receivers](https://go.dev/tour/methods/4)
+
+gormの箇所でも分かるように、golangでは参照(ポインタ)渡しを多用する。
+外部packageでもポインタを用いた実装がされているため、自身で実装する箇所を値渡しにすると外部packageとで作法が異なる歪な実装になってしまうので注意
+
+
+#### ポインタ値の参照
+
+ポインタ引数をそのまま参照すると、ポインタのアドレスが表示される
+
+
+
 
 ### 環境変数 
 
