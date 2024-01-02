@@ -256,6 +256,41 @@ interfaceは関数を定義するのに留まるのに対し、実装するstruc
 
 3. constructorを定義
 
-interfaceを
+引数：実クラスのインスタンス化するのに必要な値
+戻り値：interface
+で関数定義する
+
+```.go
+func NewUserRepository(db *gorm.DB) IUserRepository {
+	return &userRepository(db)
+}
+```
+
+ここまでのコードをまとめると、以下のようになる。
+
+```.go
+
+// ユーザ関連の処理で必要になるであろうCRUD処理の関数
+type IUserRepository interface {
+	GetUserByEmail(user *model.User, email string) error
+	CreateUser(user *model.User) error
+}
+
+// 実クラスを定義。interfaceで未定義の実処理に必要となる依存を定義
+// userRepository is a struct that implements the IUserRepository interface.
+type userRepository struct {
+	db *gorm.DB
+}
+
+// 実処理に必要となる依存を引数にとり、実クラスをインスタンス化。戻り値の型をinterfaceとして返してあげることで、呼び出し側と実クラスの実装を依存しないようにできる
+// constructor
+func NewUserRepository(db *gorm.DB) IUserRepository {
+	return &userRepository(db)
+}
+```
 
 ・実装するstruct(実クラス)の関数を定義
+
+```.go
+
+```
