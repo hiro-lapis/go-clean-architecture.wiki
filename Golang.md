@@ -156,7 +156,7 @@ INSERTで作成されたデータの値は、自動的に引数に上書きさ�
 
 ### ポインタ
 
-#### ポインタ引数
+#### 関数定義(ポインタを引数定義する)
 
 ```.go
 func (v *Vertex) Scale(f float64) {
@@ -173,6 +173,20 @@ func (v *Vertex) Scale(f float64) {
 gormの箇所でも分かるように、golangでは参照(ポインタ)渡しを多用する。
 外部packageでもポインタを用いた実装がされているため、自身で実装する箇所を値渡しにすると外部packageとで作法が異なる歪な実装になってしまうので注意
 
+#### 関数実行(ポインタを渡す)
+
+ポインタを引数に渡す場合は`&`を使う
+
+
+```.go
+func ScaleFunc(v *Vertex, f float64) {
+	v.X = v.X * f
+	v.Y = v.Y * f
+}
+var v Vertex
+ScaleFunc(v, 5)  // Compile error!
+ScaleFunc(&v, 5) // OK
+```
 
 #### ポインタ値の参照
 
