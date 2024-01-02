@@ -169,3 +169,93 @@ func NewDB() *gorm.DB {
 	return db
 }
 ```
+
+### interface 
+
+golangにおいて、interfaceは関数のグルーピング
+実装するstruct自体がinterfaceを実装する必要はなく、変数にinterfaceで型づけをして、変数にそれを実装するstruct instanceを入れることで実装を強制することができる ref:[Interfaces](https://go.dev/tour/methods/9)
+
+
+
+
+```
+package main
+
+import (
+	"fmt"
+	"math"
+)
+
+type Abser interface {
+	Abs() float64
+}
+
+func main() {
+	var a Abser
+	f := MyFloat(-math.Sqrt2)
+	v := Vertex{3, 4}
+
+	a = f  // a MyFloat implements Abser
+	a = &v // a *Vertex implements Abser
+
+	// In the following line, v is a Vertex (not *Vertex)
+	// and does NOT implement Abser.
+	a = v
+        // こっちだとエラー発生しない
+	a = &v
+
+	fmt.Println(a.Abs())
+}
+
+type MyFloat float64
+
+func (f MyFloat) Abs() float64 {
+	if f < 0 {
+		return float64(-f)
+	}
+	return float64(f)
+}
+
+type Vertex struct {
+	X, Y float64
+}
+
+func (v *Vertex) Abs() float64 {
+	return math.Sqrt(v.X*v.X + v.Y*v.Y)
+}
+```
+
+### interface実装の一連の流れ
+
+ref:[commit](https://github.com/hiro-lapis/go-clean-architecture/pull/3/commits/7db5ee34b515e1df49dd59c8beb28826f583868b)
+
+1.interfaceに定義
+golangにおいて、interfaceは関数のまとまり。
+ドメインでまとめた関数をinterfaceに定義する
+
+```.go
+type IUserRepository interface {
+	GetUserByEmail(user *model.User, email string) error
+	CreateUser(user *model.User) error
+}
+```
+
+
+2.実装するstruct(実クラス)を定義
+
+```.go
+type userRepository struct {
+	db *gorm.DB
+}
+```
+
+実装するstructを定義。
+interfaceは関数を定義するのに留まるのに対し、実装するstructはプロポティを持つ
+実装に依存する要素structに定義することで、interfaceをどのように実現するのかを実装structごとに定義できる。
+なお、実装
+
+3. constructorを定義
+
+interfaceを
+
+・実装するstruct(実クラス)の関数を定義
