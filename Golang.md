@@ -154,9 +154,9 @@ func (ur *userRepository) CreateUser(user *model.User) error {
 `db.Create()`にmodelの**ポインタ**を引数で渡してやると、テーブル指定などを特に意識することなくINSERTすることができる。
 INSERTで作成されたデータの値は、自動的に引数に上書きされる。
 
-### ポインタ
+## ポインタ
 
-#### 関数定義(ポインタを引数定義する)
+### 関数定義(ポインタを引数定義する)
 
 ```.go
 func (v *Vertex) Scale(f float64) {
