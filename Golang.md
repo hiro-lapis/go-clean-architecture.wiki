@@ -154,6 +154,37 @@ func (ur *userRepository) CreateUser(user *model.User) error {
 `db.Create()`にmodelの**ポインタ**を引数で渡してやると、テーブル指定などを特に意識することなくINSERTすることができる。
 INSERTで作成されたデータの値は、自動的に引数に上書きされる。
 
+### Clauses
+
+Clause = 句(文章における単語の切れ目)のこと
+クエリの詳細な設定をしたい時には[`Cluases`](https://gorm.io/docs/sql_builder.html#Clauses)を使う。
+
+#### Locking
+
+指定した種類でテーブルor行をロック
+
+```.go
+Clauses(clause.Locking{Strength: "UPDATE"}). // -> 専有ロックの取得
+
+```
+
+#### onConflict(upsert)
+
+指定した条件で検索し、既存のデータがなければINSERT,あればUPDATEを行う
+更新の際は、DoUpdatesに記載のカラムだけが更新対象になる
+
+```.go
+db.Clauses(clause.OnConflict{
+    Columns: []clause.Column{{Name: "id"}}, // 衝突を検出するカラムを指定
+    DoUpdates: clause.Assignments(map[string]interface{}{
+        "name":       task.Name,      // 衝突時に更新するカラムと値
+        "order":      task.Order,     // 衝突時に更新するカラムと値
+        "is_active":  task.IsActive,  // 衝突時に更新するカラムと値
+    }),
+}).Create(&task) // レコードの挿入（または更新）
+```
+
+
 ## ポインタ
 
 ### 関数定義(ポインタを引数定義する)
