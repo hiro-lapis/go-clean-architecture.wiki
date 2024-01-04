@@ -71,3 +71,26 @@ func (tr *taskRepository) GetTaskById(task *model.Task, userId uint, taskId uint
 ```
 
 ・WhereはLaravelより使い方が柔軟
+
+## レスポンス用構造体の必要性
+
+golangでポインタ渡しを多用することにより、引数にとったmodelの値がそのまま後続の処理で書き換えられることが頻繁に起こる。
+これにより、入力値として受け取った値とは別でレスポンス用の構造体を作成し、そちらに返却する値を返す実装が多くなる。
+
+```.go
+func (tu *taskUsecase) CreateTask(task model.Task) (model.TaskResponse, error) {
+        // CreateTask(task *model.Task) error というポインタ渡しでのCreate処理
+	if err := tu.tr.CreateTask(&task); err != nil {
+		return model.TaskResponse{}, err
+	}
+	response := model.TaskResponse{
+		ID:          task.ID,
+		Title:       task.Title,
+		Description: task.Description,
+		CreatedAt:   task.CreatedAt,
+		UpdatedAt:   task.UpdatedAt,
+	}
+	return response, nil
+}
+
+```
