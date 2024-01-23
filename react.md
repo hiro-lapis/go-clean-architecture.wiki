@@ -1,3 +1,15 @@
+## dir structure
+
+### index.tsx, App.tsx
+
+`index.tsx`はライブラリの初期化を行うファイル。vue/tsプロジェクトとかでもあるindex.tsと同じ。ページ依存しない処理を書く
+
+`App.tsx`は画面表示などよりフロントエンドの処理に直接的なファイル
+
+## [useEffect](https://ja.react.dev/reference/react/useEffect)
+useEffectとは、reactで外部機能を連携させるための機能のこと。
+ここでの外部機能とは、API呼び出しやサーバ通信を介してのCRUD処理など。
+
 
 ## tips
 
